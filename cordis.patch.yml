@@ -1,0 +1,9 @@
+# dsh-article-digest —— 插件自带的挂载声明
+# 装上后 profile 会在 dsh.profile.bundles 里列出本包名即生效：
+#   dsh plugin --profile web add link:/home/ubuntu/dsh-article-digest
+- insert:
+    - id: article-digest
+      name: dsh-article-digest
+      config:
+        enabled: true
+        wechat: true

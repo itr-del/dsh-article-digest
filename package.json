@@ -1,0 +1,14 @@
+{
+  "name": "dsh-article-digest",
+  "version": "0.1.0",
+  "description": "DSH 插件：发个文章链接给微信 BOT，按四段式技能读给你（主要内容 / 亮点金句 / 关键词 / 联想）",
+  "keywords": ["dsh", "dsh-plugin", "deepseek-harness", "skill", "wechat", "digest"],
+  "license": "MIT",
+  "type": "module",
+  "main": "index.js",
+  "exports": { ".": "./index.js", "./package.json": "./package.json" },
+  "files": ["index.js", "lib", "skills", "cordis.patch.yml", "README.md"],
+  "engines": { "dsh": ">=0.1.7-rc.1", "node": ">=22" },
+  "peerDependencies": { "@deepseek-ai/dsh": "*" },
+  "peerDependenciesMeta": { "@deepseek-ai/dsh": { "optional": true } }
+}
