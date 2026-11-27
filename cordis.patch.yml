@@ -1,9 +1,10 @@
 # dsh-article-digest —— 插件自带的挂载声明
-# 装上后 profile 会在 dsh.profile.bundles 里列出本包名即生效：
-#   dsh plugin --profile web add link:/home/ubuntu/dsh-article-digest
+# 装到 profile 后生效：dsh plugin --profile web add github:itr-del/dsh-article-digest
 - insert:
     - id: article-digest
       name: dsh-article-digest
       config:
         enabled: true
-        wechat: true
+        # 微信 BOT 默认由独立进程跑（bin/wxbot.mjs + systemd），
+        # 想让 dsh web 自己起 BOT 就改成 true —— 两边都有单实例锁，不会互相抢。
+        wechat: false
