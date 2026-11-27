@@ -84,6 +84,9 @@ export function apply(ctx, hostConfig = {}) {
     timeoutMs: 300000,
     workdir: homedir(),
     onlyUserId: '',
+    imaDefaultKb: '解析文章',   // 「解析第N篇」默认去哪个知识库
+    imaSaveKb: '解析文章',      // 链接读不了时存进哪个知识库（空串=不存）
+    imaFallback: true,          // 抓不到正文时是否走 IMA 兜底
     ...readJson(cfgPath, {}),
     ...(hostConfig && typeof hostConfig === 'object' ? hostConfig : {}),
   }
@@ -117,6 +120,7 @@ export function apply(ctx, hostConfig = {}) {
         config: {
           ...cfg,
           skillDir: SKILL_DST,
+          homeDir: HOME,
           dshBin: dshBin(cfg),
           buf,
           saveBuf: (b) => { try { writeFileSync(bufPath, b) } catch {} },

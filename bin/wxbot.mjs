@@ -33,7 +33,11 @@ if (!account) { console.error('没找到微信账号：先跑 wechat-claude-code
 if (!existsSync(join(SKILL, 'SKILL.md'))) { console.error(`技能没装：${SKILL}`); release(); process.exit(1) }
 
 const cfgPath = join(HOME, 'config.json')
-const cfg = { headlessProfile: 'headless', dshBin: '', dshArgs: [], timeoutMs: 300000, workdir: homedir(), onlyUserId: '', ...readJson(cfgPath, {}) }
+const cfg = {
+  headlessProfile: 'headless', dshBin: '', dshArgs: [], timeoutMs: 300000, workdir: homedir(), onlyUserId: '',
+  imaDefaultKb: '解析文章', imaSaveKb: '解析文章', imaFallback: true,
+  ...readJson(cfgPath, {}),
+}
 if (!existsSync(cfgPath)) { mkdirSync(HOME, { recursive: true }); writeFileSync(cfgPath, JSON.stringify(cfg, null, 2)) }
 
 const bufPath = join(HOME, 'get_updates_buf')
@@ -43,7 +47,7 @@ const bin = cfg.dshBin || [join(homedir(), '.npm-global', 'bin', 'dsh'), '/usr/l
 
 const bot = createBot({
   account: { ...account, userId: cfg.onlyUserId || account.userId },
-  config: { ...cfg, skillDir: SKILL, dshBin: bin, buf, saveBuf: (b) => { try { writeFileSync(bufPath, b) } catch {} } },
+  config: { ...cfg, skillDir: SKILL, homeDir: HOME, dshBin: bin, buf, saveBuf: (b) => { try { writeFileSync(bufPath, b) } catch {} } },
   log,
   onDigest: (r) => log(`解读结果：${JSON.stringify(r)}`),
 })
